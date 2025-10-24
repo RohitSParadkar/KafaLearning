@@ -29,4 +29,4 @@ for msg in consumer:
         "offset": msg.offset
     }
     collection.insert_one(record)
-    print(f"💾 Stored in MongoDB: {record}")
+    print(f"Stored in MongoDB: {record}")
