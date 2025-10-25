@@ -6,10 +6,10 @@ from kafka.errors import KafkaError
 
 # Create a Kafka producer
 producer = KafkaProducer(
-    bootstrap_servers='localhost:9092',  # make sure Kafka broker is running here
+    bootstrap_servers='localhost:9092',  
     value_serializer=lambda v: json.dumps(v).encode('utf-8'),
-    retries=5,  # retry if sending fails
-    linger_ms=10  # small delay to batch messages
+    retries=5, 
+    linger_ms=10  
 )
 
 symbols = ["AAPL", "GOOG", "TSLA", "MSFT"]
@@ -26,7 +26,7 @@ try:
         # Send data asynchronously
         future = producer.send("market_data", data)
 
-        # Optional: block until send is successful (catch errors)
+       
         try:
             record_metadata = future.get(timeout=10)
             print(f"Sent: {data} to {record_metadata.topic} partition {record_metadata.partition}")

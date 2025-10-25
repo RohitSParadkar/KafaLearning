@@ -14,12 +14,10 @@ def main():
     )
 
     # Step 2: Create Flink execution environment
-    # ----------------------------
     env = StreamExecutionEnvironment.get_execution_environment()
     env.set_parallelism(1)
 
     # Step 3: Define KafkaSource
-    # ----------------------------
     source = (
         KafkaSource.builder()
         .set_bootstrap_servers("localhost:9092")  
@@ -28,17 +26,13 @@ def main():
         .set_value_only_deserializer(SimpleStringSchema())
         .build()
     )
-
-    # ----------------------------
     # Step 4: Add source to Flink
     ds = env.from_source(source, watermark_strategy=None, source_name="Kafka Source")
     
-    # ----------------------------
     # Step 5: Print messages
     ds.print()
 
     # Step 6: Execute Flink job
-    # ----------------------------
     env.execute("Flink Kafka Source Job")
 
 

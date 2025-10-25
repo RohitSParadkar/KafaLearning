@@ -2,10 +2,10 @@ from kafka import KafkaConsumer
 consumer = KafkaConsumer(
     'market_data',
     bootstrap_servers='localhost:9092',
-    auto_offset_reset='earliest',   # start from beginning of topic
-    enable_auto_commit=True,        # auto commit offsets
-    group_id='temp-consumer-group', # group name for scaling consumers
-    value_deserializer=lambda x: x.decode('utf-8') , # convert bytes to string
+    auto_offset_reset='earliest',   
+    enable_auto_commit=True,       
+    group_id='temp-consumer-group', 
+    value_deserializer=lambda x: x.decode('utf-8') ,
 
 )
 for msg in consumer:
